@@ -13,12 +13,13 @@ dotenv.config({ path: './backend/.env' });
 
 const app = express();
 
-// Serve static files (frontend)
-app.use(express.static('backend'));
-
 // Middleware
 app.use(cors());
 app.use(express.json());
+
+// Serve static files from root or dynamic path instead of hardcoded 'backend'
+const path = require('path');
+app.use(express.static(path.join(__dirname, '../'))); 
 
 if (process.env.NODE_ENV === 'development') {
     app.use(morgan('dev'));
