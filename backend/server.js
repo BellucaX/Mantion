@@ -3,10 +3,16 @@ const cors = require('cors');
 const morgan = require('morgan');
 const dotenv = require('dotenv');
 
+// Routes
+const landingRoutes = require('./routes/landing');
+
 // Load env vars
 dotenv.config({ path: './backend/.env' });
 
 const app = express();
+
+// Serve static files (frontend)
+app.use(express.static('backend'));
 
 // Middleware
 app.use(cors());
@@ -15,6 +21,9 @@ app.use(express.json());
 if (process.env.NODE_ENV === 'development') {
     app.use(morgan('dev'));
 }
+
+// Routes
+app.use('/api/v1', landingRoutes);
 
 // Basic Route
 app.get('/', (req, res) => {
