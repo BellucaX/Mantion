@@ -6,16 +6,21 @@ const hotelInfo = {
     name: "Mantion Luxury Resort & Spa",
     tagline: "Experience the Pinnacle of Luxury",
     description: "Nestled in the heart of the city, Mantion offers an unparalleled experience of elegance, comfort, and world-class service.",
+    heroVideo: "/videos/hero-background.mp4",
+    heroImages: [
+        { id: "h1", url: "/images/hero/lobby.jpg", alt: "Grand Lobby" },
+        { id: "h2", url: "/images/hero/pool.jpg", alt: "Infinity Pool" }
+    ],
     contact: {
         address: "123 Sukhumvit Road, Bangkok, Thailand",
         phone: "+66 2 020 9000",
         email: "reservations@mantion.com"
     },
     amenities: [
-        { id: 1, name: "Infinity Pool", icon: "pool" },
-        { id: 2, name: "World-class Spa", icon: "spa" },
-        { id: 3, name: "Fine Dining", icon: "restaurant" },
-        { id: 4, name: "24/7 Concierge", icon: "concierge" }
+        { id: 1, name: "Infinity Pool", icon: "pool", detail: "Overlooking the city skyline" },
+        { id: 2, name: "World-class Spa", icon: "spa", detail: "Traditional Thai & Modern treatments" },
+        { id: 3, name: "Fine Dining", icon: "restaurant", detail: "Michelin starred chefs" },
+        { id: 4, name: "24/7 Concierge", icon: "concierge", detail: "Personalized service anytime" }
     ]
 };
 
@@ -25,7 +30,8 @@ const roomTypes = [
         name: "Deluxe King Room",
         price: 4500,
         currency: "THB",
-        image: "/images/rooms/deluxe.jpg",
+        thumbnail: "/images/rooms/deluxe-thumb.jpg",
+        hoverImage: "/images/rooms/deluxe-hover.jpg",
         features: ["King Size Bed", "City View", "Free Wi-Fi"]
     },
     {
@@ -33,7 +39,8 @@ const roomTypes = [
         name: "Ocean View Suite",
         price: 8500,
         currency: "THB",
-        image: "/images/rooms/suite.jpg",
+        thumbnail: "/images/rooms/suite-thumb.jpg",
+        hoverImage: "/images/rooms/suite-hover.jpg",
         features: ["Ocean View", "Living Area", "Bathtub"]
     }
 ];
@@ -44,10 +51,14 @@ router.get('/landing', (req, res) => {
     res.status(200).json({
         success: true,
         data: {
+            config: {
+                animationDelay: 300,
+                theme: "premium-dark"
+            },
             hotel: hotelInfo,
             roomTypes: roomTypes,
             promotions: [
-                { title: "Early Bird Offer", discount: "20% OFF", validUntil: "2026-12-31" }
+                { id: "p1", title: "Early Bird Offer", discount: "20% OFF", validUntil: "2026-12-31", image: "/images/promo/early-bird.jpg" }
             ]
         }
     });
