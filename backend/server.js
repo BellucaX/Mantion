@@ -5,6 +5,8 @@ const dotenv = require('dotenv');
 
 // Routes
 const landingRoutes = require('./routes/landing');
+const roomRoutes = require('./routes/rooms');
+const bookingRoutes = require('./routes/bookings');
 
 // Load env vars
 dotenv.config({ path: './backend/.env' });
@@ -24,6 +26,8 @@ if (process.env.NODE_ENV === 'development') {
 
 // Routes
 app.use('/api/v1', landingRoutes);
+app.use('/api/v1/rooms', roomRoutes);
+app.use('/api/v1/bookings', bookingRoutes);
 
 // Basic Route
 app.get('/', (req, res) => {
