@@ -1,5 +1,9 @@
 const { v4: uuidv4 } = require('uuid');
 const { z } = require('zod');
+const { customAlphabet } = require('nanoid');
+
+// Create a collision-resistant short ID generator (Alphanumeric, 9 chars)
+const generateRef = customAlphabet('0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ', 9);
 
 // Validation Schema using Zod
 const bookingSchema = z.object({
@@ -17,7 +21,8 @@ exports.createBooking = (req, res) => {
         // Validate request body
         const validatedData = bookingSchema.parse(req.body);
 
-        const bookingReference = `MT-${Math.random().toString(36).substr(2, 9).toUpperCase()}`;
+        // Generate cryptographically strong reference: MT-ABC123XYZ
+        const bookingReference = `MT-${generateRef()}`;
 
         res.status(201).json({
             success: true,
