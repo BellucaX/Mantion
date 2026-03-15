@@ -1,9 +1,11 @@
 generator client {
   provider = "prisma-client-js"
+  engineType = "library"
 }
 
 datasource db {
   provider = "sqlite" // using sqlite for development, can be easily changed to mysql/postgresql
+  url      = env("DATABASE_URL")
 }
 
 model Hotel {
@@ -39,6 +41,20 @@ model RoomType {
   amenities       RoomAmenity[]
   mediaAssets     MediaAsset[]
   bookings        Booking[]
+  rooms           Room[]      // เพิ่มการเชื่อมต่อไปยังห้องจริงๆ
+  
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+}
+
+model Room {
+  id              String      @id @default(uuid())
+  roomNumber      String      @unique
+  floor           Int
+  status          String      @default("AVAILABLE") // AVAILABLE, OCCUPIED, MAINTENANCE
+  roomTypeId      String
+  
+  roomType        RoomType    @relation(fields: [roomTypeId], references: [id])
   
   createdAt       DateTime    @default(now())
   updatedAt       DateTime    @updatedAt
