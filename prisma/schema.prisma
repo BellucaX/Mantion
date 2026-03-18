@@ -1,0 +1,128 @@
+generator client {
+  provider = "prisma-client-js"
+  engineType = "library"
+}
+
+datasource db {
+  provider = "sqlite" // using sqlite for development, can be easily changed to mysql/postgresql
+  url      = env("DATABASE_URL")
+}
+
+model Hotel {
+  id              String      @id @default(uuid())
+  name_th         String
+  name_en         String
+  tagline         String?
+  description     String?
+  star_rating     Int         @default(5)
+  hero_video_url  String?
+  address         String?
+  map_lat         Float?
+  map_lng         Float?
+  contact_email   String?
+  contact_phone   String?
+  
+  roomTypes       RoomType[]
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+}
+
+model RoomType {
+  id              String      @id @default(uuid())
+  hotelId         String
+  name            String
+  base_price      Float
+  max_guests      Int
+  size_sqm        Float?
+  bed_type        String?
+  total_inventory Int         @default(1)
+  
+  hotel           Hotel       @relation(fields: [hotelId], references: [id])
+  amenities       RoomAmenity[]
+  mediaAssets     MediaAsset[]
+  bookings        Booking[]
+  rooms           Room[]      // เพิ่มการเชื่อมต่อไปยังห้องจริงๆ
+  
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+}
+
+model Room {
+  id              String      @id @default(uuid())
+  roomNumber      String      @unique
+  floor           Int
+  status          String      @default("AVAILABLE") // AVAILABLE, OCCUPIED, MAINTENANCE
+  roomTypeId      String
+  
+  roomType        RoomType    @relation(fields: [roomTypeId], references: [id])
+  
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+}
+
+model Amenity {
+  id              String        @id @default(uuid())
+  name            String
+  icon_name       String?
+  category        String        @default("ROOM") // HOTEL or ROOM
+  
+  roomTypes       RoomAmenity[]
+  
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+}
+
+model RoomAmenity {
+  roomTypeId      String
+  amenityId       String
+  
+  roomType        RoomType      @relation(fields: [roomTypeId], references: [id])
+  amenity         Amenity       @relation(fields: [amenityId], references: [id])
+
+  @@id([roomTypeId, amenityId])
+}
+
+model MediaAsset {
+  id              String      @id @default(uuid())
+  roomTypeId      String?
+  image_url       String
+  is_primary      Boolean     @default(false)
+  display_order   Int         @default(0)
+  
+  roomType        RoomType?   @relation(fields: [roomTypeId], references: [id])
+  
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+}
+
+model Booking {
+  id                String      @id @default(uuid())
+  booking_reference String      @unique
+  guestName         String
+  guestEmail        String
+  roomTypeId        String
+  check_in_date     DateTime
+  check_out_date    DateTime
+  total_amount      Float
+  status            String      @default("PENDING") // PENDING, CONFIRMED, CANCELLED
+  special_requests  String?
+  
+  roomType          RoomType    @relation(fields: [roomTypeId], references: [id])
+  reviews           Review[]
+  
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+}
+
+model Review {
+  id              String      @id @default(uuid())
+  bookingId       String
+  rating_score    Int
+  comment         String?
+  is_verified     Boolean     @default(false)
+  
+  booking         Booking     @relation(fields: [bookingId], references: [id])
+  
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+}
